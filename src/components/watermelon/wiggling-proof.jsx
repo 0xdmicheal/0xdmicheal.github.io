@@ -27,10 +27,10 @@ function WigglingCard({ card, i, x, cardWidth, gap }) {
   return (
     <motion.div
       style={{ opacity, rotate, filter, minWidth: cardWidth }}
-      className="relative flex h-64 flex-col justify-between rounded-[32px] border border-[#d5ccbc] bg-[#fffaf2] p-6"
+      className="relative flex h-64 flex-col justify-between rounded-[32px] border border-[#e4e4e4] bg-[#ffffff] p-6"
     >
-      <p className="font-serif text-5xl tracking-tight text-[#141311]">{card.value}</p>
-      <p className="text-lg text-[#3c3933]">{card.label}</p>
+      <p className="font-serif text-5xl tracking-tight text-[#111111]">{card.value}</p>
+      <p className="text-lg text-[#3a3a3a]">{card.label}</p>
     </motion.div>
   );
 }
@@ -88,7 +88,7 @@ export function WigglingProof() {
             type="button"
             aria-label={`Show stat ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`h-2.5 w-2.5 rounded-full ${i === index ? "bg-[#141311]" : "bg-[#d5ccbc]"}`}
+            className={`h-2.5 w-2.5 rounded-full ${i === index ? "bg-[#111111]" : "bg-[#e4e4e4]"}`}
           />
         ))}
       </div>

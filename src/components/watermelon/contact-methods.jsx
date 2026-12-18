@@ -47,15 +47,15 @@ export function ContactMethods() {
           key={method.id}
           className="flex h-full flex-col rounded-[2rem] bg-[#e8e0d2]/55 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,1),0px_0px_0px_1px_rgba(0,0,0,0.08),0px_2px_4px_0px_rgba(0,0,0,0.06)]"
         >
-          <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fffaf2] text-[#141311] shadow-[inset_0_1px_0_0_rgba(255,255,255,1),0px_0px_0px_1px_rgba(0,0,0,0.04)]">
+          <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#ffffff] text-[#111111] shadow-[inset_0_1px_0_0_rgba(255,255,255,1),0px_0px_0px_1px_rgba(0,0,0,0.04)]">
             {method.icon}
           </div>
-          <h3 className="mb-1 text-xl font-semibold text-[#141311]">{method.title}</h3>
-          <p className="mb-2 break-all font-mono text-xs text-[#141311]">{method.handle}</p>
-          <p className="mb-8 flex-1 text-[#3c3933]">{method.description}</p>
+          <h3 className="mb-1 text-xl font-semibold text-[#111111]">{method.title}</h3>
+          <p className="mb-2 break-all font-mono text-xs text-[#111111]">{method.handle}</p>
+          <p className="mb-8 flex-1 text-[#3a3a3a]">{method.description}</p>
           <a
             href={method.actionUrl}
-            className="mt-auto inline-flex w-full items-center justify-center rounded-lg bg-[#1e4bff] px-3 py-3 text-center text-base font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
+            className="mt-auto inline-flex w-full items-center justify-center rounded-lg bg-[#111111] px-3 py-3 text-center text-base font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
           >
             {method.actionLabel}
           </a>

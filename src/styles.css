@@ -1169,7 +1169,8 @@ html.js-reveal .job.is-in::before {
   margin-bottom: 0.7rem;
 }
 
-.fit img {
+.fit img,
+.fit video {
   width: 100%;
   height: auto;
   display: block;

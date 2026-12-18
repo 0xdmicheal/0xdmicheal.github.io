@@ -30,21 +30,21 @@ export function ProcessFlow() {
     <div>
       <header style={{ textAlign: "center", marginBottom: "2.75rem" }}>
         <p
-          className="font-mono text-[11px] tracking-[0.16em] text-[#1e4bff] uppercase"
+          className="font-mono text-[11px] tracking-[0.16em] text-[#111111] uppercase"
           style={{ textAlign: "center" }}
         >
           The job, in order
         </p>
         <h2
-          className="mt-3 font-serif text-3xl leading-[1.08] text-[#141311] md:text-5xl"
+          className="mt-3 font-serif text-3xl leading-[1.08] text-[#111111] md:text-5xl"
           style={{ textAlign: "center" }}
         >
           I don’t start with a deck.
           <br />
-          <em className="text-[#1e4bff]">I start with the thing.</em>
+          <em className="text-[#111111]">I start with the thing.</em>
         </h2>
         <p
-          className="text-[#3c3933]"
+          className="text-[#3a3a3a]"
           style={{ textAlign: "center", margin: "1rem auto 0", maxWidth: "34rem" }}
         >
           Adopt the brief. Learn the mechanic. Shift the pictures if they live. Develop the campaign
@@ -55,20 +55,20 @@ export function ProcessFlow() {
         {STEPS.map((step) => (
           <article
             key={step.n}
-            className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#fffaf2] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_1px_rgba(0,0,0,0.06)]"
+            className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#ffffff] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_1px_rgba(0,0,0,0.06)]"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-4 -right-2 font-serif text-[7rem] leading-none text-[#141311]/6 select-none"
+              className="pointer-events-none absolute -top-4 -right-2 font-serif text-[7rem] leading-none text-[#111111]/6 select-none"
             >
               {step.n}
             </span>
-            <span className="relative font-mono text-[11px] tracking-[0.18em] text-[#1e4bff]">
+            <span className="relative font-mono text-[11px] tracking-[0.18em] text-[#111111]">
               {step.n}
             </span>
-            <h3 className="relative mt-4 font-serif text-3xl text-[#141311]">{step.title}</h3>
-            <p className="relative mt-1 text-sm font-medium text-[#141311] italic">{step.line}</p>
-            <p className="relative mt-3 flex-1 text-sm leading-relaxed text-[#3c3933]">{step.copy}</p>
+            <h3 className="relative mt-4 font-serif text-3xl text-[#111111]">{step.title}</h3>
+            <p className="relative mt-1 text-sm font-medium text-[#111111] italic">{step.line}</p>
+            <p className="relative mt-3 flex-1 text-sm leading-relaxed text-[#3a3a3a]">{step.copy}</p>
           </article>
         ))}
       </div>

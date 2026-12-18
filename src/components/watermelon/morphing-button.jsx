@@ -40,8 +40,8 @@ export function MorphingButton({
         layout
         transition={spring}
         style={{ borderRadius: 9999, overflow: "hidden" }}
-        className={`absolute top-0 left-0 z-20 flex h-11 items-center rounded-full border border-[#141311] ${
-          isExpanded ? "bg-[#fffaf2] p-1" : "bg-[#1e4bff]"
+        className={`absolute top-0 left-0 z-20 flex h-11 items-center rounded-full border border-[#111111] ${
+          isExpanded ? "bg-[#ffffff] p-1" : "bg-[#111111]"
         }`}
       >
         <AnimatePresence mode="popLayout">
@@ -59,7 +59,7 @@ export function MorphingButton({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={placeholder}
-                className="h-9 w-52 rounded-full bg-transparent text-sm font-semibold text-[#141311] outline-none"
+                className="h-9 w-52 rounded-full bg-transparent text-sm font-semibold text-[#111111] outline-none"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") go();
                 }}
@@ -80,7 +80,7 @@ export function MorphingButton({
           }}
           transition={spring}
           style={{ borderRadius: 9999, color: "#ffffff" }}
-          className={`relative flex items-center justify-center rounded-full bg-[#1e4bff] px-5 text-sm font-semibold whitespace-nowrap text-white outline-none ${
+          className={`relative flex items-center justify-center rounded-full bg-[#111111] px-5 text-sm font-semibold whitespace-nowrap text-white outline-none ${
             isExpanded ? "h-9" : "h-11"
           }`}
         >

@@ -78,3 +78,44 @@ if (form) {
     if (notice) notice.classList.add("is-on");
   });
 }
+
+// Case pages: the hero media leads the sheet, and single images step left and right.
+if (location.pathname.startsWith("/work/")) {
+  document.body.classList.add("pp-case");
+  const main = document.querySelector("main");
+  const hero = document.querySelector(".fit-hero");
+  if (main && hero) {
+    hero.classList.add("pp-hero");
+    main.prepend(hero);
+  }
+  // Editorial composition: each row gets a shape from its media count,
+  // and the shapes alternate so no two rows sit the same way.
+  const SINGLES = ["pp-full"];
+  let single = 0;
+  let pair = 0;
+  let trio = 0;
+  document.querySelectorAll("main .fit").forEach((row) => {
+    if (row.classList.contains("fit--tiles")) return;
+    const n = row.children.length;
+    if (n === 1) {
+      row.classList.add(SINGLES[single % SINGLES.length]);
+      single += 1;
+    } else if (n === 2) {
+      row.style.gridTemplateColumns = "";
+      row.classList.add("pp-pair", pair % 2 === 0 ? "pp-pair--a" : "pp-pair--b");
+      pair += 1;
+    } else if (n === 3) {
+      row.style.gridTemplateColumns = "";
+      row.classList.add("pp-trio", trio % 2 === 0 ? "pp-trio--a" : "pp-trio--b");
+      trio += 1;
+    } else if (n > 3) {
+      row.classList.add("pp-many");
+    }
+  });
+  // Full-bleed rows need the sheet's own width.
+  if (main) {
+    const setSheet = () => main.style.setProperty("--sheet-w", `${main.clientWidth}px`);
+    setSheet();
+    window.addEventListener("resize", setSheet);
+  }
+}

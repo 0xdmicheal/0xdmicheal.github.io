@@ -49,6 +49,7 @@ export const ARTICLES = Object.entries(files)
       date: data.date || "",
       summary: data.summary || "",
       tag: data.tag || "",
+      cover: data.cover || "",
       draft: isDraft,
       minutes: readTime(body),
       body,

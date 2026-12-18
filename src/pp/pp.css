@@ -1,0 +1,1705 @@
+/* Dark stage + white sheets. Loaded after styles.css on every page. */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap");
+
+:root {
+  --stage: #0a0a0a;
+  --sheet: #fafafa;
+  --grotesk: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --paper: #fafafa;
+  --paper-2: #f0f0f0;
+  --cream: #ffffff;
+  --ink: #111111;
+  --ink-soft: #3a3a3a;
+  --muted: #686868;
+  --line: #e4e4e4;
+  --blue: #111111;
+  --blue-deep: #000000;
+  --blue-soft: #ededed;
+  --serif: var(--grotesk);
+  --sans: var(--grotesk);
+  --body: var(--grotesk);
+  --mono: var(--grotesk);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--stage);
+}
+
+body {
+  padding: 0;
+  min-height: 100dvh;
+  font-family: var(--grotesk);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background-color: var(--stage);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0) 62%),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+}
+
+/* ---------- inner pages: a white sheet on the stage ---------- */
+
+body:not(.pp-stage-page) main {
+  position: relative;
+  margin: 0.75rem;
+  padding: 6.5rem 0 3rem;
+  min-height: calc(100dvh - 1.5rem);
+  border-radius: 1.4rem;
+  background: var(--sheet);
+  overflow: clip;
+}
+
+h1,
+h2,
+h3,
+.display,
+.quote {
+  font-family: var(--grotesk);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.kicker,
+.case-label,
+.case-meta dt {
+  font-family: var(--grotesk);
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.case-head.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  padding-bottom: 2.5rem;
+}
+
+.case-head .kicker {
+  grid-column: 1 / -1;
+}
+
+.case-head h1 {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  margin: 0;
+  font-size: clamp(2.4rem, 1.2rem + 4vw, 4.6rem);
+  line-height: 0.98;
+}
+
+.case-head .lead {
+  grid-column: 2;
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+.case-head .case-meta {
+  grid-column: 2;
+}
+
+.case-meta div {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  min-width: 0;
+  margin-right: 1.75rem;
+}
+
+.case-meta div:last-child {
+  border-right: 0;
+}
+
+.case-meta dd {
+  font-weight: 500;
+  font-size: 0.98rem;
+}
+
+.case-meta dd a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.case-label {
+  margin: 2.2rem 0 0.8rem;
+}
+
+@media (max-width: 760px) {
+  body:not(.pp-stage-page) main {
+    margin: 0.5rem;
+    padding-top: 5.5rem;
+    min-height: calc(100dvh - 1rem);
+    border-radius: 1.1rem;
+  }
+
+  .case-head.wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .case-head h1,
+  .case-head .lead,
+  .case-head .case-meta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .case-head .lead {
+    margin-top: 1rem;
+  }
+}
+
+/* ---------- shared: logo, menu pill, panel ---------- */
+
+.pp-fixed {
+  position: fixed;
+  z-index: 60;
+  top: 1.5rem;
+  transition: opacity 0.6s var(--ease), transform 0.5s var(--ease);
+}
+
+.pp-logo.pp-fixed {
+  left: 1.6rem;
+}
+
+.pp-menu-btn.pp-fixed {
+  right: 1.6rem;
+  top: 1.8rem;
+  mix-blend-mode: difference;
+}
+.pp-logo {
+  display: block;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.pp-logo:hover {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.pp-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.pp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font: 500 0.95rem/1 var(--grotesk);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease), padding 0.4s var(--ease);
+}
+
+.pp-pill:hover {
+  transform: scale(1.04);
+}
+
+.pp-pill:active {
+  transform: scale(0.97);
+}
+
+.pp-pill:focus-visible,
+.pp-panel a:focus-visible,
+.pp-panel button:focus-visible,
+.pp-switch button:focus-visible,
+.pp-list a:focus-visible,
+.pp-logo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pp-dot {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pp-dot--light {
+  background: #fff;
+}
+
+.pp-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.pp-panel {
+  position: fixed;
+  z-index: 80;
+  top: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: min(31rem, calc(100vw - 3rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.6rem 1.6rem 2.2rem;
+  border-radius: 1.4rem;
+  background: #fafafa;
+  color: #0a0a0a;
+}
+
+.pp-panel__close {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  background: none;
+  font: 500 0.9rem/1 var(--grotesk);
+  color: inherit;
+  cursor: pointer;
+}
+
+.pp-panel__close span {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 1.2rem;
+  transition: transform 0.4s var(--ease);
+}
+
+.pp-panel__close:hover span {
+  transform: rotate(90deg);
+}
+
+.pp-panel__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.pp-panel__links a {
+  width: fit-content;
+  font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+}
+
+.pp-panel__links:hover a {
+  opacity: 0.35;
+}
+
+.pp-panel__links a:hover {
+  opacity: 1;
+  transform: translateX(0.5rem);
+}
+
+.pp-panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.pp-panel__foot > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-panel__foot > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pp-panel__social {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pp-panel__social a {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: transform 0.4s var(--ease);
+}
+
+.pp-panel__social a:hover {
+  transform: scale(1.1);
+}
+
+/* ---------- stage pages (home, work) ---------- */
+
+body.pp-stage-page {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: #fff;
+}
+
+body.pp-stage-page main {
+  height: 100dvh;
+}
+
+body.pp-stage-page:not(.pp-entered) .pp-fixed,
+body.pp-stage-page:not(.pp-entered) .pp-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pp-badge {
+  transition: opacity 0.6s var(--ease);
+}
+
+.pp-home {
+  position: relative;
+  height: 100dvh;
+}
+
+.pp-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding-bottom: 8vh;
+  text-align: center;
+}
+
+.pp-intro__mark {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.pp-intro__text {
+  margin: 0;
+  min-height: 2.5em;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.pp-intro__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.pp-switch {
+  position: fixed;
+  z-index: 55;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 2.5rem;
+}
+
+.pp-switch button {
+  border: 0;
+  padding: 0.3rem 0.2rem;
+  background: none;
+  font: 500 0.95rem/1 var(--grotesk);
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pp-switch button:hover,
+.pp-switch button.is-on {
+  color: #fff;
+}
+
+.pp-switch button:disabled {
+  display: none;
+}
+
+.pp-switch button:disabled + .pp-dot {
+  display: none;
+}
+
+.pp-stage,
+.pp-spiral {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pp-spiral {
+  touch-action: none;
+  outline: none;
+}
+
+.pp-chip-anchor {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pp-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+  border-radius: 0.6rem;
+  background: #fafafa;
+  color: #0a0a0a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pp-chip img {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.pp-list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: 6.5rem 1.25rem 7rem;
+  scrollbar-width: none;
+}
+
+.pp-list::-webkit-scrollbar {
+  display: none;
+}
+
+.pp-list a {
+  flex: none;
+  font-size: clamp(1.7rem, 0.9rem + 2.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.pp-list a:first-of-type {
+  margin-top: auto;
+}
+
+.pp-list a:last-of-type {
+  margin-bottom: auto;
+}
+.pp-list.has-active a {
+  opacity: 0.35;
+}
+
+.pp-list.has-active a.is-active {
+  opacity: 1;
+}
+
+.pp-list a {
+  position: relative;
+  z-index: 1;
+}
+
+/* The hovered title stays above the picture; the others go under it (reference). */
+.pp-list a.is-active {
+  z-index: 3;
+}
+
+/* Hover picture: eases after the cursor (home.jsx); the next one grows out of its centre. */
+.pp-list__thumb {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 17vw;
+  min-width: 11rem;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-list__thumb.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.pp-list__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.45rem;
+  display: block;
+  visibility: hidden;
+}
+
+.pp-list__thumb img.is-under {
+  visibility: visible;
+  z-index: 1;
+}
+
+.pp-list__thumb img.is-top {
+  visibility: visible;
+  z-index: 2;
+  animation: pp-thumb-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pp-thumb-grow {
+  from {
+    transform: scale(0.32);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-list__thumb img.is-top {
+    animation: none;
+  }
+}
+
+/* Corner badge: a tilted 16:9 thumbnail, half off the bottom-left corner, with its label
+   travelling round the edge letter by letter. Sizes follow the reference (px). */
+.pp-badge {
+  position: fixed;
+  z-index: 45;
+  left: 30px;
+  bottom: 30px;
+  width: 0;
+  height: 0;
+}
+
+.pp-badge__card {
+  position: absolute;
+  left: -140px;
+  top: -40px;
+  width: 280px;
+  aspect-ratio: 16 / 9;
+  display: block;
+  color: #fff;
+  transform: rotate(-15deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+}
+
+.pp-badge__card:hover {
+  transform: rotate(-13deg) scale(1.05);
+}
+
+.pp-badge__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.pp-badge__ring {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: calc(100% + 200px);
+  height: 100%;
+  pointer-events: none;
+}
+
+.pp-badge__ring span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 500 18px/1 var(--grotesk);
+  letter-spacing: -0.04em;
+  white-space: pre;
+  offset-path: path("M30 182H274a30 30 0 0 0 30-30V30a30 30 0 0 0-30-30H30a30 30 0 0 0-30 30V152a30 30 0 0 0 30 30Z");
+  offset-anchor: bottom;
+  offset-rotate: auto 180deg;
+  animation: pp-along 12s linear infinite;
+}
+
+@keyframes pp-along {
+  from {
+    offset-distance: -100%;
+  }
+  to {
+    offset-distance: 0%;
+  }
+}
+
+/* ---------- about: lit paragraph on the stage ---------- */
+
+.pp-about {
+  height: 210vh;
+}
+
+.pp-about__text {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  column-gap: 0.28em;
+  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.pp-about__text span {
+  color: rgba(255, 255, 255, 0.32);
+  transition: color 0.35s;
+}
+
+.pp-about__text span.is-lit {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .pp-fixed {
+    top: 1rem;
+  }
+
+  .pp-logo.pp-fixed {
+    left: 1rem;
+  }
+
+  .pp-menu-btn.pp-fixed {
+    right: 1rem;
+    top: 1.3rem;
+  }
+
+  .pp-switch {
+    top: 1rem;
+  }
+
+  .pp-panel {
+    top: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    padding-left: 1.6rem;
+  }
+
+  .pp-badge {
+    left: 20px;
+    bottom: 20px;
+    transform: scale(0.8);
+    transform-origin: left bottom;
+  }
+
+  .pp-list__thumb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-badge__ring span {
+    animation-play-state: paused;
+  }
+}
+
+/* The static fallback nav in the HTML is replaced by the React nav. */
+.nav-shell {
+  display: none;
+}
+
+
+/* ---------- case pages: hero first, close button, stepped images ---------- */
+
+body.pp-case main {
+  padding-top: 0;
+}
+
+.fit-hero.pp-hero {
+  margin: 0 0 2.5rem;
+  border-radius: 0;
+  height: min(78vh, 56vw);
+  min-height: 16rem;
+}
+
+.fit-hero.pp-hero img,
+.fit-hero.pp-hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.pp-case .case-head .kicker {
+  margin-top: 0;
+}
+
+/* Editorial composition (classes set in main.js from each row's media count). */
+body.pp-case main {
+  counter-reset: chapter;
+}
+
+body.pp-case .case-label {
+  counter-increment: chapter;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin: clamp(2.25rem, 4vw, 3.25rem) 0 clamp(0.9rem, 1.6vw, 1.25rem);
+  font-size: clamp(2rem, 1rem + 2.8vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+body.pp-case .case-label::before {
+  content: counter(chapter, decimal-leading-zero);
+  padding-top: 0.25em;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+body.pp-case .fit {
+  gap: clamp(0.6rem, 1.3vw, 1.2rem);
+  margin-bottom: clamp(0.6rem, 1.3vw, 1.2rem);
+}
+
+/* One image: edge to edge, then the full content width. */
+.fit.pp-bleed {
+  width: var(--sheet-w, 100%);
+  margin-left: calc(50% - var(--sheet-w, 100%) / 2);
+}
+
+.fit.pp-bleed img,
+.fit.pp-bleed video {
+  border-radius: 0;
+  max-height: 92vh;
+  object-fit: cover;
+}
+
+/* Two images: a large one and a smaller one, same height, mirrored each time. */
+.fit.pp-pair {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.fit.pp-pair > * {
+  height: 100%;
+  object-fit: cover;
+}
+
+.fit.pp-pair--a > :first-child { grid-column: 1 / span 7; }
+.fit.pp-pair--a > :last-child { grid-column: 8 / span 5; }
+.fit.pp-pair--b > :first-child { grid-column: 1 / span 5; }
+.fit.pp-pair--b > :last-child { grid-column: 6 / span 7; }
+
+/* Case pages: tighter rhythm between blocks. */
+body.pp-case .section {
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+body.pp-case .case-head.wrap {
+  padding-bottom: 0;
+}
+
+/* Three images: one large beside two stacked. */
+.fit.pp-trio {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+}
+
+.fit.pp-trio > :first-child {
+  grid-row: 1 / span 2;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fit.pp-trio > :not(:first-child) {
+  height: 100%;
+  object-fit: cover;
+}
+
+.fit.pp-trio--b {
+  grid-template-columns: 1fr 2fr;
+}
+
+.fit.pp-trio--b > :first-child {
+  grid-column: 2;
+}
+
+.fit.pp-trio--b > :nth-child(2),
+.fit.pp-trio--b > :nth-child(3) {
+  grid-column: 1;
+}
+
+.fit.pp-trio--b > :nth-child(2) { grid-row: 1; }
+.fit.pp-trio--b > :nth-child(3) { grid-row: 2; }
+
+/* Text: the first paragraph is a statement, the rest follow on the right. */
+body.pp-case .prose {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+body.pp-case .prose {
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+body.pp-case .prose p {
+  grid-column: span 6;
+  margin-top: 0;
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+body.pp-case .prose p:first-child {
+  grid-column: 1 / span 10;
+  max-width: none;
+  margin-bottom: 2.25rem;
+  font-size: clamp(1.55rem, 0.9rem + 1.9vw, 2.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.pp-close {
+  right: 1.6rem;
+  top: 1.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.pp-close:hover {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 760px) {
+  .fit-hero.pp-hero {
+    height: 62vw;
+    margin-bottom: 2rem;
+  }
+
+  /* Phone: rows and blocks, not one long stack. */
+  .fit.pp-many {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .fit.pp-pair {
+    grid-template-columns: 1fr 1fr !important;
+    align-items: start;
+  }
+
+  .fit.pp-pair > * {
+    grid-column: auto !important;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fit.pp-trio,
+  .fit.pp-trio--b {
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: auto auto;
+  }
+
+  .fit.pp-trio > :first-child {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+
+  .fit.pp-trio > :nth-child(2) { grid-column: 1 !important; grid-row: 2 !important; }
+  .fit.pp-trio > :nth-child(3) { grid-column: 2 !important; grid-row: 2 !important; }
+
+  body.pp-case .prose p,
+  body.pp-case .prose p:first-child {
+    grid-column: 1 / -1;
+  }
+
+  body.pp-case .prose p + p {
+    margin-top: 1rem;
+  }
+
+  body.pp-case .case-label {
+    margin-top: 2rem;
+  }
+
+  .pp-close {
+    right: 1rem;
+    top: 1rem;
+  }
+}
+
+/* ---------- matched to the reference recording ---------- */
+
+/* Project name sits at the bottom centre, not on the cursor. */
+.pp-chip-anchor {
+  top: auto;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+}
+
+/* List: grey by default, the hovered name turns white with its picture beside it. */
+.pp-list a {
+  font-size: min(3.2vw, 5.6vh);
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.25s;
+}
+
+.pp-list a:hover,
+.pp-list a.is-active,
+.pp-list a:focus-visible {
+  color: #fff;
+}
+
+.pp-list.has-active a {
+  opacity: 1;
+}
+
+
+
+/* Menu: the hovered link gets the dot. */
+.pp-panel {
+  width: min(32vw, 34rem);
+  min-width: 20rem;
+}
+
+.pp-panel__links a {
+  position: relative;
+  font-size: clamp(2.2rem, 3vw, 4.4rem);
+}
+
+.pp-panel__links a::before {
+  content: "";
+  position: absolute;
+  left: -0.42em;
+  top: 0.52em;
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.pp-panel__links a:hover::before {
+  opacity: 1;
+}
+
+.pp-about__text {
+  max-width: 34em;
+  font-size: clamp(1.1rem, 1.5vw, 2.1rem);
+}
+
+/* Sheets rise in over the dark stage instead of flashing white. */
+body:not(.pp-stage-page) main {
+  animation: pp-sheet-in 0.7s var(--ease) both;
+}
+
+@keyframes pp-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(6vh);
+  }
+}
+
+@keyframes wm-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .pp-list a {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    color: #fff;
+  }
+
+  .pp-panel {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.pp-stage-page) main {
+    animation: none;
+  }
+}
+
+/* The spiral sinks into the dark at the top and bottom of the screen. */
+.pp-spiral {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 76%, transparent 100%);
+}
+
+/* Like the reference, the whole interface grows with the screen: 16px at 1580px wide. */
+/* Only the dark stage (home and works) scales; the white pages keep their normal size. */
+/* (No screen-width scaling of the interface: text and controls keep their set sizes.) */
+
+.pp-badge {
+  transform-origin: 0 0;
+}
+
+@media (max-width: 760px) {
+  .pp-badge {
+    transform-origin: 0 0;
+  }
+}
+
+/* ---------- sizes and motion taken from the reference's stylesheet ---------- */
+
+/* Hover label: fixed at the bottom centre; the old and new label cross in place. */
+.pp-chip-anchor {
+  position: fixed;
+  z-index: 40;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 3.75rem;
+  height: 3.75rem;
+  transform: none;
+  pointer-events: none;
+}
+
+.pp-chip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 1rem 0.375rem 0.375rem;
+  border-radius: 0.875rem;
+  background: #fafafa;
+  color: #0a0a0a;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.pp-chip img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5625rem;
+  object-fit: cover;
+  background: #0a0a0a;
+}
+
+/* Logo, menu pill, view switch */
+.pp-logo.pp-fixed {
+  top: 1.875rem;
+  left: 1.875rem;
+  width: 4rem;
+  height: 4rem;
+}
+
+.pp-menu-btn.pp-fixed {
+  top: 1.875rem;
+  right: 1.875rem;
+}
+
+.pp-pill {
+  height: 3rem;
+  padding: 0 0.875rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+}
+
+.pp-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+
+.pp-switch {
+  top: 2.8rem;
+  gap: 1.25rem;
+  height: auto;
+}
+
+.pp-switch button {
+  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+  color: #fff;
+  opacity: 0.4;
+  transition: opacity 0.3s ease-out;
+}
+
+.pp-switch button:hover,
+.pp-switch button.is-on {
+  opacity: 1;
+}
+
+.pp-switch .pp-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* List: white names; the others drop back only while one is hovered. */
+.pp-list a {
+  font-size: 3.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.5rem 0;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+
+.pp-list.has-active a {
+  opacity: 0.4;
+}
+
+.pp-list.has-active a.is-active {
+  opacity: 1;
+  transition: none;
+}
+
+.pp-list__thumb img {
+  width: 20.6rem;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: #0a0a0a;
+}
+
+/* Menu panel */
+.pp-panel {
+  top: 1.875rem;
+  right: 1.875rem;
+  bottom: 1.875rem;
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 1.25rem 2.8rem;
+}
+
+.pp-panel__links {
+  gap: 0.94rem;
+}
+
+.pp-panel__links a {
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: padding-left 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s;
+}
+
+.pp-panel__links a:hover {
+  transform: none;
+  padding-left: 2.5rem;
+}
+
+.pp-panel__links a::before {
+  left: 0;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: 0 -50%;
+  scale: 0;
+  transition: scale 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.5s;
+}
+
+.pp-panel__links a:hover::before {
+  scale: 1;
+}
+
+.pp-panel__close span,
+.pp-panel__social a {
+  width: 3rem;
+  height: 3rem;
+}
+
+.pp-panel__foot {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .pp-list a {
+    font-size: 2.5rem;
+  }
+
+  .pp-panel__links a {
+    font-size: 3.4rem;
+  }
+
+  .pp-logo.pp-fixed {
+    top: 1.25rem;
+    left: 1.25rem;
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .pp-menu-btn.pp-fixed {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .pp-switch {
+    top: 2rem;
+  }
+
+  .pp-panel {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
+/* List: eleven names must fit one screen, and the dimming uses colour (the entrance animation
+   owns opacity). */
+.pp-list a {
+  font-size: min(3.75rem, 5.4vh);
+  padding: min(0.5rem, 0.7vh) 0;
+  transition: color 0.3s ease;
+}
+
+.pp-list.has-active a {
+  opacity: 1;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pp-list.has-active a.is-active {
+  color: #fff;
+  transition: none;
+}
+
+/* Menu pill at the reference's height (38 of its units, not 48). */
+.pp-pill {
+  height: 2.375rem;
+}
+
+/* Back to the sizes from before the scaling round: avatar, list names, menu links. */
+.pp-logo.pp-fixed {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.pp-list a {
+  font-size: min(3.2vw, 5.4vh);
+}
+
+.pp-panel__links a {
+  font-size: clamp(2.2rem, 3vw, 4.4rem);
+}
+
+.pp-panel__links a:hover {
+  padding-left: 0.6em;
+}
+
+.pp-panel__links a::before {
+  width: 0.3em;
+  height: 0.3em;
+}
+
+@media (max-width: 900px) {
+  .pp-list a {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .pp-panel__links a {
+    font-size: 2.6rem;
+  }
+}
+/* Only the hero runs edge to edge; single images stay inside the content width. */
+.fit.pp-full img,
+.fit.pp-full video {
+  max-height: 82vh;
+  object-fit: cover;
+}
+
+/* About intro (reference): words light up one by one on arrival; small round icons
+   sit in reserved gaps and pop in when the light reaches them (about-intro.jsx). */
+.pp-about__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  align-self: center;
+}
+
+.pp-about__icon img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  transform: scale(0) rotate(-60deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pp-about__icon.is-on img {
+  transform: scale(1) rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-about__icon img {
+    transition: none;
+  }
+}
+
+/* Scrollbar: thin and quiet on the dark stage instead of the default grey bar. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.38);
+}
+
+/* ---------- articles (Notes): editorial layout ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+.article .article-head {
+  max-width: none;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+.article .article-back {
+  font-family: var(--grotesk);
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.article .article-title {
+  max-width: 18ch;
+  margin-top: 1.4rem;
+  font-family: var(--grotesk);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.article .article-summary {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 0.95rem + 0.9vw, 1.6rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.article-cover {
+  margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.article-cover img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: 1.15rem;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.article-rail {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.article .article-meta {
+  margin: 0 0 2rem;
+  font-family: var(--grotesk);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.article .article-meta span {
+  display: block;
+}
+
+.article-toc {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.article-toc a {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.article-toc a span {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  padding-top: 0.1rem;
+}
+
+.article-toc a:hover,
+.article-toc a.is-current {
+  color: var(--ink);
+}
+
+.article .article-body {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(1.06rem, 1rem + 0.25vw, 1.18rem);
+  line-height: 1.68;
+  color: #262626;
+  counter-reset: article-section;
+}
+
+.article .article-body h2 {
+  counter-increment: article-section;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  scroll-margin-top: 6rem;
+  font-family: var(--grotesk);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.article .article-body h2::before {
+  content: counter(article-section, decimal-leading-zero);
+  padding-top: 0.3em;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.article .article-body blockquote {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.article .article-body blockquote p {
+  margin: 0;
+}
+
+.article .article-body img {
+  width: 100%;
+  border-radius: 1rem;
+  margin-block: 0.5rem;
+}
+
+.article .article-body table {
+  font-size: 0.98rem;
+}
+
+.article .article-body th {
+  font-family: var(--grotesk);
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* Next article: sits on the same grid as the text, title large, arrow kept with its last word. */
+.article .article-next {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  max-width: none;
+  margin: clamp(4rem, 8vw, 7rem) 0 0;
+}
+
+.article-next__all {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #ececec;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.article-next__all:hover {
+  background: #e0e0e0;
+}
+
+.article-next__link {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.article-next__label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.article-next__title {
+  display: block;
+  font-size: clamp(1.7rem, 1.1rem + 2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.article-next__last {
+  white-space: nowrap;
+}
+
+.article-next__arrow {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.3em;
+  vertical-align: 0.12em;
+  transition: transform 0.3s var(--ease);
+}
+
+.article-next__link:hover .article-next__arrow {
+  transform: translateX(0.2em);
+}
+
+@media (max-width: 900px) {
+  .article .article-next {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .article-layout {
+    display: block;
+  }
+
+  .article-rail {
+    position: static;
+  }
+
+  .article-toc {
+    display: none;
+  }
+
+  .article .article-meta {
+    margin-bottom: 1.5rem;
+  }
+
+  .article .article-meta span {
+    display: inline;
+  }
+
+  .article .article-meta span + span::before {
+    content: " · ";
+  }
+}

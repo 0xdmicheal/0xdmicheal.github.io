@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { MorphingButton } from "./components/watermelon/morphing-button.jsx";
 import { WorkGallery } from "./components/watermelon/work-bento.jsx";
 import { ProcessFlow } from "./components/watermelon/process-flow.jsx";
@@ -12,6 +12,8 @@ import { StudioHero } from "./components/watermelon/studio-hero.jsx";
 import { FeaturedCase } from "./components/watermelon/featured-case.jsx";
 import { WritingList } from "./components/watermelon/writing-list.jsx";
 import { ArticleView } from "./components/watermelon/article-view.jsx";
+import { Home } from "./pp/home.jsx";
+import { AboutIntro } from "./pp/about-intro.jsx";
 import "./tailwind.css";
 
 function mount(id, node) {
@@ -37,7 +39,12 @@ mount("wm-work", <WorkGallery />);
 mount("wm-stats", <StatsGrid />);
 mount("wm-features", <FeatureGrid />);
 mount("wm-cta", <CtaBlock />);
-mount("wm-footer", <StudioFooter />);
+mount("pp-home", <Home />);
+mount("pp-works", <Home intro={false} initialView="list" />);
+// about.html ships this block as static HTML (so it shows on the first frame);
+// hydrate it instead of re-rendering, so the word entrance plays once.
+const aboutIntro = document.getElementById("pp-about-intro");
+if (aboutIntro) hydrateRoot(aboutIntro, <StrictMode><AboutIntro /></StrictMode>);
 mount("wm-contact", <ContactSection />);
 mount("wm-writing", <WritingList />);
 mount("wm-article", <ArticleView />);

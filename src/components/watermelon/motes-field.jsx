@@ -2,7 +2,7 @@ import { Motes } from "@lucasmarkes/motes-react";
 
 // Pointer-reactive ASCII field (motes by Lucas Markes, MIT), tuned to the site's paper and ink.
 const TONES = {
-  paper: { ink: "#b9ae9c", accent: "#141311", contrast: 1.15, brightness: -0.12 },
+  paper: { ink: "#b9ae9c", accent: "#111111", contrast: 1.15, brightness: -0.12 },
   dark: { ink: "#2f2b26", accent: "#8a8175", contrast: 1.2, brightness: -0.18 },
 };
 

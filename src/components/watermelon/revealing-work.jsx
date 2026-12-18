@@ -92,7 +92,7 @@ export function RevealingWork() {
               <img src={card.image} alt="" className="h-full w-full object-cover" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
                 <p className="text-xs tracking-[0.16em] text-[#d6ff32] uppercase">{card.tag}</p>
-                <p className="font-serif text-2xl text-[#f3eee4]">{card.title}</p>
+                <p className="font-serif text-2xl text-[#fafafa]">{card.title}</p>
               </div>
             </motion.a>
           </Card>

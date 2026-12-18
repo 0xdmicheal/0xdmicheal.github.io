@@ -10,7 +10,7 @@ import {
 const inset =
   "flex h-10 w-10 items-center justify-center rounded-lg bg-white/80 shadow-[inset_0_-2px_0.5px_0px_rgba(0,0,0,0),inset_0px_2px_0_2px_rgba(255,255,255,1),0_0px_6px_0_rgba(0,0,0,0.07)]";
 const chip =
-  "inline-flex items-center rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-[#3c3933] shadow-[inset_0px_2px_0_2px_rgba(255,255,255,1),0_1px_4px_0_rgba(0,0,0,0.05)]";
+  "inline-flex items-center rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-[#3a3a3a] shadow-[inset_0px_2px_0_2px_rgba(255,255,255,1),0_1px_4px_0_rgba(0,0,0,0.05)]";
 const card =
   "flex h-full flex-col rounded-3xl bg-[#e8e0d2]/50 p-6 transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)]";
 
@@ -45,7 +45,7 @@ const ITEMS = [
   },
   {
     icon: HiLightningBolt,
-    color: "text-[#1e4bff]",
+    color: "text-[#111111]",
     title: "Launch systems",
     copy: "Whitepapers, Gitbook, decks, and the visual kit a drop actually ships with.",
     chip: "Story · assets · KOLs",
@@ -67,7 +67,7 @@ export function FeatureGrid() {
         style={{ textAlign: "center", marginBottom: "2.5rem" }}
       >
         <h2
-          className="font-serif text-3xl leading-[1.15] text-[#141311] md:text-5xl"
+          className="font-serif text-3xl leading-[1.15] text-[#111111] md:text-5xl"
           style={{ textAlign: "center" }}
         >
           Graphic design first.
@@ -75,7 +75,7 @@ export function FeatureGrid() {
           Growth attached.
         </h2>
         <p
-          className="text-[#3c3933]"
+          className="text-[#3a3a3a]"
           style={{ textAlign: "center", margin: "0.9rem auto 0", maxWidth: "28rem" }}
         >
           One seat for the pictures and the plan. That’s how the work ships.
@@ -84,13 +84,13 @@ export function FeatureGrid() {
       <div className="grid w-full max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map((item) => (
           <article key={item.title} className={card}>
-            <div className="mb-3 size-fit rounded-lg bg-[#d5ccbc]/40 p-px">
+            <div className="mb-3 size-fit rounded-lg bg-[#e4e4e4]/40 p-px">
               <div className={inset}>
                 <item.icon className={`h-5 w-5 ${item.color}`} />
               </div>
             </div>
-            <h3 className="text-lg font-medium text-[#141311]">{item.title}</h3>
-            <p className="mb-4 flex-1 text-sm text-[#3c3933]">{item.copy}</p>
+            <h3 className="text-lg font-medium text-[#111111]">{item.title}</h3>
+            <p className="mb-4 flex-1 text-sm text-[#3a3a3a]">{item.copy}</p>
             <span className={chip}>{item.chip}</span>
           </article>
         ))}

@@ -10,7 +10,7 @@ export function FluidTabs({ tabs, defaultActive, onChange }) {
   };
 
   return (
-    <div className="relative inline-flex items-center gap-1 rounded-full border border-[#d5ccbc] bg-[#fffaf2] px-1 py-1">
+    <div className="relative inline-flex items-center gap-1 rounded-full border border-[#e4e4e4] bg-[#ffffff] px-1 py-1">
       {tabs.map((tab) => {
         const isActive = active === tab.id;
         return (
@@ -24,12 +24,12 @@ export function FluidTabs({ tabs, defaultActive, onChange }) {
               <motion.div
                 layoutId="active-pill"
                 transition={{ type: "spring", stiffness: 280, damping: 25, mass: 0.8 }}
-                className="absolute inset-0 rounded-full bg-[#141311]"
+                className="absolute inset-0 rounded-full bg-[#111111]"
               />
             )}
             <span
               className={`relative z-10 text-sm font-semibold tracking-tight ${
-                isActive ? "text-[#f3eee4]" : "text-[#3c3933]"
+                isActive ? "text-[#fafafa]" : "text-[#3a3a3a]"
               }`}
             >
               {tab.label}

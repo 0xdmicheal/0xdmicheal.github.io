@@ -53,10 +53,10 @@ export function HeroCarousel() {
   return (
     <div className="relative mx-auto w-full max-w-[460px]">
       <div className="relative mx-auto aspect-[4/5] w-[230px] sm:w-[290px] lg:w-[320px]">
-        <div className="absolute top-5 left-[-18%] z-0 h-[88%] w-full -rotate-[11deg] overflow-hidden rounded-[26px] border-[5px] border-[#fffaf2] bg-[#0e0d0b] shadow-[0_16px_40px_rgba(0,0,0,0.2)]">
+        <div className="absolute top-5 left-[-18%] z-0 h-[88%] w-full -rotate-[11deg] overflow-hidden rounded-[26px] border-[5px] border-[#ffffff] bg-[#0e0d0b] shadow-[0_16px_40px_rgba(0,0,0,0.2)]">
           <img src={prev.img} alt="" className="h-full w-full object-cover" />
         </div>
-        <div className="absolute top-7 right-[-18%] z-0 h-[88%] w-full rotate-[12deg] overflow-hidden rounded-[26px] border-[5px] border-[#fffaf2] bg-[#0e0d0b] shadow-[0_16px_40px_rgba(0,0,0,0.2)]">
+        <div className="absolute top-7 right-[-18%] z-0 h-[88%] w-full rotate-[12deg] overflow-hidden rounded-[26px] border-[5px] border-[#ffffff] bg-[#0e0d0b] shadow-[0_16px_40px_rgba(0,0,0,0.2)]">
           <img src={next.img} alt="" className="h-full w-full object-cover" />
         </div>
 
@@ -90,11 +90,11 @@ export function HeroCarousel() {
             onKeyDown={(e) => {
               if (e.key === "Enter") window.location.href = slide.href;
             }}
-            className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-[26px] border-[6px] border-[#fffaf2] bg-[#0e0d0b] shadow-[0_24px_50px_rgba(0,0,0,0.28)] active:cursor-grabbing"
+            className="absolute inset-0 z-10 cursor-grab overflow-hidden rounded-[26px] border-[6px] border-[#ffffff] bg-[#0e0d0b] shadow-[0_24px_50px_rgba(0,0,0,0.28)] active:cursor-grabbing"
           >
             <img src={slide.img} alt="" draggable={false} className="h-full w-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0e0d0b] to-transparent p-4">
-              <p className="font-serif text-2xl text-[#f3eee4]">{slide.title}</p>
+              <p className="font-serif text-2xl text-[#fafafa]">{slide.title}</p>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -110,7 +110,7 @@ export function HeroCarousel() {
               setDirection(i > index ? 1 : -1);
               setIndex(i);
             }}
-            className={`h-2 w-2 rounded-full ${i === index ? "bg-[#141311]" : "bg-[#d5ccbc]"}`}
+            className={`h-2 w-2 rounded-full ${i === index ? "bg-[#111111]" : "bg-[#e4e4e4]"}`}
           />
         ))}
       </div>
@@ -131,7 +131,7 @@ export function HeroStrip() {
           <a
             key={`${s.id}-${i}`}
             href={s.href}
-            className="block h-24 w-36 shrink-0 overflow-hidden rounded-xl border-[3px] border-[#fffaf2] bg-[#0e0d0b] shadow-[0_8px_20px_rgba(0,0,0,0.1)]"
+            className="block h-24 w-36 shrink-0 overflow-hidden rounded-xl border-[3px] border-[#ffffff] bg-[#0e0d0b] shadow-[0_8px_20px_rgba(0,0,0,0.1)]"
           >
             <img src={s.img} alt={s.title} className="h-full w-full object-cover" />
           </a>

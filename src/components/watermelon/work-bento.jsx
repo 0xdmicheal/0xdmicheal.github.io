@@ -1,94 +1,10 @@
-
-
-const PROJECTS = [
-  {
-    id: "ediinzasag",
-    href: "/work/ediinzasag.html",
-    image: "/img/ez/hero.jpg",
-    alt: "EZ Эдийн засаг key art",
-    tag: "Brand · Product",
-    title: "EZ Эдийн засаг",
-    copy: "Mongolian newsroom on the economy and markets — designed and built end to end.",
-  },
-  {
-    id: "insomnus",
-    href: "/work/insomnus.html",
-    image: "/img/insomnus/gameplay.gif",
-    alt: "Insomnus key art",
-    tag: "Graphic · Campaign",
-    title: "Insomnus",
-    copy: "Art direction, campaign system, and growth — 195k+ registered users.",
-  },
-  {
-    id: "somnia",
-    href: "/work/somnia.html",
-    image: "/img/somnia/field.jpg",
-    alt: "Somnia field graphic",
-    tag: "Identity",
-    title: "Somnia Network",
-    copy: "Design system — logomark, wordmark, token marks.",
-  },
-  {
-    id: "megaeth",
-    href: "/work/megaeth.html",
-    image: "/img/megaeth/fluffey.png",
-    alt: "MegaETH Fluffey mascot",
-    tag: "Brand",
-    title: "MegaETH",
-    copy: "Wordmark, mascot, campaign graphic.",
-  },
-  {
-    id: "gorillas",
-    href: "/work/somegorillas.html",
-    image: "/img/gorillas/kit/mage.jpg",
-    alt: "Some Gorillas mage",
-    tag: "Character",
-    title: "Some Gorillas",
-    copy: "Collection identity and characters.",
-  },
-  {
-    id: "mintpark",
-    href: "/work/mintpark.html",
-    image: "/img/mintpark/kit/ice-mark.jpg",
-    alt: "Mintpark ice mark",
-    tag: "Product · Brand",
-    title: "Mintpark",
-    copy: "Bitcoin L2 marketplace. 90k+ registered, 10k MAU on Hemi, Core, and Citrea.",
-  },
-  {
-    id: "ordinals",
-    href: "/work/ordinals.html",
-    image: "/img/ordinals/banner.jpg",
-    alt: "Satoshi Punk standing in a crowd",
-    tag: "Launch",
-    title: "Ordinals",
-    copy: "One of Mongolia’s first Bitcoin Ordinals collections.",
-  },
-  {
-    id: "nomin",
-    href: "/work/nomin.html",
-    image: "/img/nomin/logo.jpg",
-    alt: "Nomin Shaglaa mark",
-    tag: "Identity",
-    title: "Nomin Shaglaa",
-    copy: "Mark, product retouching, and a poster catalogue for handmade shagai gear.",
-  },
-  {
-    id: "shosha",
-    href: "/work/shosha.html",
-    image: "/img/shosha/card.jpg",
-    alt: "Shosha stacked wordmark",
-    tag: "Brand book",
-    title: "Shosha",
-    copy: "Brand guidelines: stacked wordmark, one signal yellow, type and voice.",
-  },
-];
+import { PROJECTS } from "../../lib/projects.js";
 
 function Card({ project }) {
   return (
     <a
       href={project.href}
-      className="group block rounded-[1.6rem] border border-[#d5ccbc] bg-[#fffaf2] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_28px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-0.5"
+      className="group block rounded-[1.6rem] border border-[#e4e4e4] bg-[#ffffff] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_28px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-0.5"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.15rem] bg-[#0e0d0b]">
         <img
@@ -101,8 +17,8 @@ function Card({ project }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0d0b] via-[#0e0d0b]/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-4">
-          <h3 className="font-serif text-2xl leading-none text-[#f3eee4]">{project.title}</h3>
-          <p className="mt-1 line-clamp-2 text-sm text-[#f3eee4]/75">{project.copy}</p>
+          <h3 className="font-serif text-2xl leading-none text-[#fafafa]">{project.title}</h3>
+          <p className="mt-1 line-clamp-2 text-sm text-[#fafafa]/75">{project.copy}</p>
         </div>
       </div>
     </a>
@@ -110,7 +26,7 @@ function Card({ project }) {
 }
 
 export function WorkGallery({ home = false }) {
-  const items = home ? PROJECTS.filter((p) => p.id !== "ediinzasag").slice(0, 6) : PROJECTS;
+  const items = home ? PROJECTS.filter((p) => p.id !== "ediinzasag" && p.id !== "ubbw2026").slice(0, 6) : PROJECTS;
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

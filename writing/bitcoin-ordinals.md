@@ -3,6 +3,7 @@ title: Ordinals put art back on Bitcoin. I was there for it.
 date: 2025-06-21
 summary: Two and a half years after launch, Ordinals are past 65 million inscriptions and $458 million in fees. What actually changed, what still breaks, and what I learned shipping one of Mongolia's first collections.
 tag: Bitcoin
+cover: /img/ordinals/banner.jpg
 ---
 
 In January 2023 most people I knew still called Bitcoin digital gold and nothing else. A few months later we were drawing punks on a 24-pixel grid and inscribing them straight onto sats. That shift is the whole story of Ordinals, and I got to work inside it.

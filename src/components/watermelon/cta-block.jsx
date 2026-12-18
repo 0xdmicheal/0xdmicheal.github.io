@@ -13,23 +13,23 @@ export function CtaBlock() {
     <section className="relative flex w-full items-center justify-center overflow-hidden">
       <div className="relative z-10 w-full max-w-3xl px-6 py-16 text-center sm:px-16 sm:py-20">
         <div className="mb-7 flex justify-center">
-          <span className="flex items-center gap-1.5 rounded-full bg-[#e8e0d2] px-3 py-1 text-[10px] font-medium tracking-widest text-[#3c3933] uppercase">
-            <FaCircle className="animate-pulse text-[6px] text-[#1e4bff]" />
+          <span className="flex items-center gap-1.5 rounded-full bg-[#e8e0d2] px-3 py-1 text-[10px] font-medium tracking-widest text-[#3a3a3a] uppercase">
+            <FaCircle className="animate-pulse text-[6px] text-[#111111]" />
             Open for new work
           </span>
         </div>
-        <h2 className="mb-5 font-serif text-4xl leading-[1.08] tracking-tight text-[#141311] sm:text-5xl md:text-6xl">
+        <h2 className="mb-5 font-serif text-4xl leading-[1.08] tracking-tight text-[#111111] sm:text-5xl md:text-6xl">
           Need a creative who
           <br />
-          can also <span className="text-[#1e4bff]/80 italic">grow the thing?</span>
+          can also <span className="text-[#111111]/80 italic">grow the thing?</span>
         </h2>
-        <p className="mx-auto mb-10 max-w-md text-base leading-relaxed text-[#3c3933]">
+        <p className="mx-auto mb-10 max-w-md text-base leading-relaxed text-[#3a3a3a]">
           Graphic design, brand, and campaign work for startups, games, and launches that have to move people.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <a
             href="/contact.html"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1e4bff] px-6 py-3 text-sm font-semibold sm:w-auto"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-sm font-semibold sm:w-auto"
             style={{ color: "#fff" }}
           >
             Start a project
@@ -37,8 +37,8 @@ export function CtaBlock() {
           </a>
           <a
             href="/work.html"
-            className="inline-flex w-full items-center justify-center rounded-full bg-[#fffaf2] px-6 py-3 text-sm font-medium sm:w-auto"
-            style={{ color: "#141311" }}
+            className="inline-flex w-full items-center justify-center rounded-full bg-[#ffffff] px-6 py-3 text-sm font-medium sm:w-auto"
+            style={{ color: "#111111" }}
           >
             See selected work
           </a>
@@ -50,7 +50,7 @@ export function CtaBlock() {
                 key={a.alt}
                 src={a.src}
                 alt=""
-                className={`h-7 w-7 rounded-full border-2 border-[#f3eee4] object-cover ${i ? "-ml-2" : ""}`}
+                className={`h-7 w-7 rounded-full border-2 border-[#fafafa] object-cover ${i ? "-ml-2" : ""}`}
               />
             ))}
           </div>

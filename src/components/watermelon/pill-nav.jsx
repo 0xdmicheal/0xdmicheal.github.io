@@ -21,10 +21,10 @@ export function PillNav() {
   return (
     <div className="nav-shell">
       <div className="pointer-events-auto w-full max-w-3xl">
-        <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-[#d5ccbc] bg-[#fffaf2]/90 pr-2 pl-5 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+        <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-[#e4e4e4] bg-[#ffffff]/90 pr-2 pl-5 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl">
           <a
             href="/"
-            className="rounded-full px-2 py-1 font-[Syne,system-ui,sans-serif] text-[15px] font-extrabold tracking-tight text-[#141311] outline-none focus-visible:shadow-[0_0_0_2px_#1e4bff]"
+            className="rounded-full px-2 py-1 font-sans text-[15px] font-extrabold tracking-tight text-[#111111] outline-none focus-visible:shadow-[0_0_0_2px_#111111]"
           >
             Michael
           </a>
@@ -35,13 +35,13 @@ export function PillNav() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="relative rounded-full px-4 py-1.5 text-sm font-medium outline-none focus-visible:shadow-[0_0_0_2px_#1e4bff]"
-                  style={{ color: active ? "#fff" : "#3c3933" }}
+                  className="relative rounded-full px-4 py-1.5 text-sm font-medium outline-none focus-visible:shadow-[0_0_0_2px_#111111]"
+                  style={{ color: active ? "#fff" : "#3a3a3a" }}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-0 rounded-full bg-[#141311]"
+                      className="absolute inset-0 rounded-full bg-[#111111]"
                       transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}
                     />
                   )}
@@ -53,7 +53,7 @@ export function PillNav() {
           <div className="flex items-center gap-1">
             <a
               href="/contact.html"
-              className="hidden rounded-full bg-[#1e4bff] px-4 py-2 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] outline-none focus-visible:shadow-[0_0_0_2px_#1e4bff] md:inline-flex"
+              className="hidden rounded-full bg-[#111111] px-4 py-2 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] outline-none focus-visible:shadow-[0_0_0_2px_#111111] md:inline-flex"
               style={{ color: "#ffffff" }}
             >
               Start a project
@@ -62,26 +62,26 @@ export function PillNav() {
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-10 items-center justify-center rounded-full text-[#141311] md:hidden"
+              className="flex size-10 items-center justify-center rounded-full text-[#111111] md:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
         </div>
         {open && (
-          <div className="mt-2 rounded-[1.5rem] border border-[#d5ccbc] bg-[#fffaf2] p-3 shadow-[0_12px_40px_rgba(0,0,0,0.1)] md:hidden">
+          <div className="mt-2 rounded-[1.5rem] border border-[#e4e4e4] bg-[#ffffff] p-3 shadow-[0_12px_40px_rgba(0,0,0,0.1)] md:hidden">
             {LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[#141311]"
+                className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[#111111]"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="/contact.html"
-              className="mt-1 flex items-center justify-center rounded-full bg-[#1e4bff] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-1 flex items-center justify-center rounded-full bg-[#111111] px-4 py-2.5 text-sm font-semibold text-white"
               style={{ color: "#ffffff" }}
             >
               Start a project

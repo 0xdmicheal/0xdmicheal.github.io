@@ -6,6 +6,8 @@ const columns = [
   {
     title: "Work",
     links: [
+      { label: "UB Blockchain Week", href: "/work/ubbw2026.html" },
+      { label: "Nutag", href: "/work/nutag.html" },
       { label: "EZ Эдийн засаг", href: "/work/ediinzasag.html" },
       { label: "Insomnus", href: "/work/insomnus.html" },
       { label: "Somnia", href: "/work/somnia.html" },
@@ -72,8 +74,8 @@ export function StudioFooter() {
               className="group mt-1 inline-flex w-fit items-center gap-2.5 rounded-full bg-[#d6ff32] py-0.5 pr-1 pl-5"
             >
               <span className="text-sm font-medium" style={{ color: "#0e0d0b" }}>Start a project</span>
-              <span className="flex size-10 items-center justify-center rounded-full bg-[#141311]">
-                <FaArrowRight className="size-4 text-[#f3eee4] transition-transform duration-200 group-hover:translate-x-0.5" />
+              <span className="flex size-10 items-center justify-center rounded-full bg-[#111111]">
+                <FaArrowRight className="size-4 text-[#fafafa] transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </motion.a>
             <p className="text-xs text-[#7a7368]">© {year} Khureltulga Gantsetseg</p>
@@ -105,7 +107,7 @@ export function StudioFooter() {
       </motion.div>
       <div className="relative overflow-hidden px-3 pt-6 pb-0 md:px-6 md:pt-14">
         <p
-          className="select-none text-center font-[Syne,system-ui,sans-serif] font-extrabold tracking-[-0.06em] text-[#e8e0cc]"
+          className="select-none text-center font-sans font-extrabold tracking-[-0.06em] text-[#e8e0cc]"
           style={{
             fontSize: "clamp(2.4rem, 12.5vw, 11rem)",
             lineHeight: 0.78,

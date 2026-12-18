@@ -11,11 +11,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/pp/pp.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +29,10 @@
         </div>
       </div>
     </div>
+
+    <!-- Same markup React renders, so the dark intro is there from the first paint
+         and the sheet below does not flash at the top and then jump. -->
+    <div id="pp-about-intro"><section class="pp-about"><p class="pp-about__text"><span>I’m </span><span>Michael, </span><span class="pp-about__icon"><img src="/img/about/pfp.png" alt=""/></span><span>creative </span><span>director </span><span>and </span><span>designer </span><span>based </span><span>in </span><span>Ulaanbaatar. </span><span class="pp-about__icon"><img src="/img/about/cube.png" alt=""/></span><span>I </span><span>take </span><span>a </span><span>product </span><span>from </span><span>first </span><span>idea </span><span>to </span><span>a </span><span>live </span><span>market: </span><span>the </span><span>brand, </span><span>the </span><span>pictures, </span><span>the </span><span>motion </span><span>and </span><span>the </span><span>build. </span><span class="pp-about__icon"><img src="/img/about/nutag.png" alt=""/></span><span>I </span><span>still </span><span>draw </span><span>the </span><span>sprite </span><span class="pp-about__icon"><img src="/img/about/punk.png" alt=""/></span><span>and </span><span>write </span><span>the </span><span>campaign </span><span>copy </span><span>in </span><span>the </span><span>same </span><span>week. </span></p></section></div>
 
     <main id="main">
       <section class="page-hero wrap">
@@ -270,8 +271,6 @@
 
       <div id="wm-cta"></div>
     </main>
-
-    <div id="wm-footer"></div>
     <script type="module" src="/src/main.js"></script>
     <script type="module" src="/src/nav-mount.jsx"></script>
     <script type="module" src="/src/mount.jsx"></script>
