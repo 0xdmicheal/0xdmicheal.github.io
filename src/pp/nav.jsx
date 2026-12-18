@@ -40,7 +40,7 @@ function Badge() {
   return (
     <div className="pp-badge" ref={ref}>
       <a className="pp-badge__card" href="/work/ubbw2026.html" aria-label="Latest work: UB Blockchain Week 2026">
-        <img src="/img/ubbw/cube.jpg" alt="" />
+        <img src="/img/thumbs/ubbw2026.webp" alt="" />
         <span className="pp-badge__ring" aria-hidden="true">
           {LETTERS.map((ch, i) => (
             <span key={i} style={{ animationDelay: `${(-(LETTERS.length - i) * 0.12).toFixed(2)}s` }}>

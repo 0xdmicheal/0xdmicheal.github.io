@@ -1703,3 +1703,15 @@ html {
     content: " · ";
   }
 }
+
+/* Intro enter button doubles as the loader: it fills as the projects load. */
+.pp-enter {
+  font-variant-numeric: tabular-nums;
+  transition: background 0.3s, color 0.3s;
+}
+
+.pp-enter.is-loading {
+  cursor: progress;
+  background: linear-gradient(90deg, #fff calc(var(--p, 0) * 100%), rgba(255, 255, 255, 0.35) 0);
+  color: #111;
+}

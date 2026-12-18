@@ -19,6 +19,43 @@ function canWebGL() {
   }
   return webglOk;
 }
+// The home view uses the small WebP thumbs (projects.js) instead of the full images.
+const HOME_ITEMS = PROJECTS.map((p) => ({ ...p, image: p.thumb || p.image }));
+
+// Preload everything the first view needs (the thumbs and the three.js spiral code) while
+// the intro plays, so projects show the moment you press enter. Shared by every caller.
+const preload = { done: 0, total: HOME_ITEMS.length + 1, promise: null, listeners: new Set() };
+function startPreload() {
+  if (preload.promise) return preload.promise;
+  const tick = () => {
+    preload.done += 1;
+    preload.listeners.forEach((fn) => fn(preload.done / preload.total));
+  };
+  const img = (src) =>
+    new Promise((resolve) => {
+      const i = new Image();
+      i.decoding = "async";
+      i.onload = i.onerror = () => {
+        tick();
+        resolve();
+      };
+      i.src = src;
+    });
+  const code = import("./spiral.js").then(tick, tick);
+  preload.promise = Promise.all([...HOME_ITEMS.map((p) => img(p.image)), code]);
+  return preload.promise;
+}
+function usePreload() {
+  const [progress, setProgress] = useState(() => preload.done / preload.total);
+  useEffect(() => {
+    preload.listeners.add(setProgress);
+    startPreload();
+    setProgress(preload.done / preload.total);
+    return () => preload.listeners.delete(setProgress);
+  }, []);
+  return progress;
+}
+
 // True when the visitor arrived from another page of this site (not a refresh or a first visit).
 function cameFromInside() {
   try {
@@ -32,6 +69,8 @@ function cameFromInside() {
 
 function Intro({ onEnter }) {
   const [step, setStep] = useState(0);
+  const progress = usePreload();
+  const ready = progress >= 1;
   useEffect(() => {
     const a = setTimeout(() => setStep(1), 1100);
     const b = setTimeout(() => setStep(2), 2300);
@@ -79,8 +118,22 @@ function Intro({ onEnter }) {
               <br />
               based in ulaanbaatar
             </p>
-            <button type="button" className="pp-pill" onClick={onEnter} autoFocus>
-              enter <span className="pp-dot" />
+            <button
+              type="button"
+              className={`pp-pill pp-enter${ready ? "" : " is-loading"}`}
+              onClick={onEnter}
+              disabled={!ready}
+              aria-busy={!ready}
+              autoFocus
+              style={{ "--p": progress }}
+            >
+              {ready ? (
+                <>
+                  enter <span className="pp-dot" />
+                </>
+              ) : (
+                <>loading {Math.round(progress * 100)}%</>
+              )}
             </button>
           </motion.div>
         )}
@@ -97,7 +150,7 @@ function Spiral({ onHover }) {
     // three.js loads only when the spiral is shown.
     import("./spiral.js").then(({ createSpiral }) => {
       if (gone || !ref.current) return;
-      spiral = createSpiral(ref.current, PROJECTS, {
+      spiral = createSpiral(ref.current, HOME_ITEMS, {
         onHover,
         onOpen: (p) => {
           window.location.href = p.href;
@@ -199,7 +252,7 @@ function List() {
       ))}
       {/* Every thumbnail is loaded up front and stacked; hover only switches which one shows. */}
       <div ref={thumb} className={`pp-list__thumb${active ? " is-on" : ""}`} aria-hidden="true">
-        {PROJECTS.map((p) => (
+        {HOME_ITEMS.map((p) => (
           <img
             key={p.id}
             src={p.image}
@@ -224,6 +277,11 @@ export function Home({ intro = true, initialView = "spiral" }) {
   useEffect(() => {
     document.body.classList.toggle("pp-entered", entered);
   }, [entered]);
+
+  // Visitors who skip the intro still get the thumbs and spiral code fetched right away.
+  useEffect(() => {
+    startPreload();
+  }, []);
 
   function enter() {
     setEntered(true);
