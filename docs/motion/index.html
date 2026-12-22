@@ -1,21 +1,23 @@
 <!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>7:10 motion</title><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#ECEDF2">
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:#ECEDF2}
-main{position:fixed;inset:0;isolation:isolate}
+main{position:fixed;left:0;top:0;width:100%;height:100%;isolation:isolate}
 button{appearance:none;border:0;padding:0;background:none;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
 video{display:block;width:100%;height:100%;object-fit:cover}
-main video{position:absolute;inset:0;visibility:hidden;opacity:0}
+main video{position:absolute;left:0;top:0;visibility:hidden;opacity:0}
 nav{position:fixed;left:50%;bottom:24px;max-width:min(1120px,calc(100vw - 48px));transform:translateX(-50%);padding:8px;border-radius:18px;background:rgba(255,255,255,.5);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);transition:opacity .4s}
 nav{width:max-content}nav div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:min(954px,calc(100vw - 64px))}
-nav button{flex:none;width:90px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .25s}nav button:hover,nav button[aria-pressed=true]{opacity:1}
+nav button{flex:none;width:90px;height:51px;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .25s}nav button:hover,nav button[aria-pressed=true]{opacity:1}
 nav img{display:block;width:100%;height:100%;object-fit:cover}
 .idle nav{opacity:0}.idle{cursor:none}nav:focus-within{opacity:1!important}
 button:focus-visible{outline:3px solid #0D1233;outline-offset:-3px}
 /* phone held upright: the show on top, every design below it in two columns */
-@media (max-aspect-ratio:1/1){main{position:sticky;top:0;inset:auto;top:0;width:100%;aspect-ratio:16/9;z-index:2;overflow:hidden}
-nav,.idle nav{position:static;width:auto;transform:none;max-width:none;opacity:1;padding:4px 0 env(safe-area-inset-bottom);border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}nav div{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:auto}nav button{width:100%;border-radius:0;opacity:1}nav button[aria-pressed=true]{opacity:.4}}
+@media (max-aspect-ratio:1/1){main{position:sticky;height:56.25vw;z-index:2;overflow:hidden}
+nav,.idle nav{position:static;width:auto;transform:none;max-width:none;opacity:1;padding:4px 0 env(safe-area-inset-bottom);border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}nav div{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:auto}nav button{width:100%;height:28vw;border-radius:0;opacity:1}nav button[aria-pressed=true]{opacity:.4}}
 </style></head><body><main></main><nav aria-label="Хээ сонгох"><div></div></nav>
 <script>
+// old vMix (Chromium 86) has no H.264: it gets the WebM copy
+const EXT=document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')?'.mp4':'.webm';
 const FADE=.7;function player(V,on){let cur=0,z=1,t0=0,seen=-1,still=0,warmed=-1;const go=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},next=()=>(cur+1)%V.length;
  function warm(){const v=V[next()];if(warmed!==next()){warmed=next();v.preload='auto';v.load()}}
  function to(i){if(i===cur&&t0)return;const old=V[cur],v=V[i];cur=i;t0=1;if(v.currentTime>0)v.currentTime=0;v.preload='auto';v.style.transition=old===v?'none':'opacity '+FADE+'s';v.style.zIndex=++z;v.style.opacity=0;v.style.visibility='visible';go(v);
@@ -28,7 +30,7 @@ const FADE=.7;function player(V,on){let cur=0,z=1,t0=0,seen=-1,still=0,warmed=-1
  player.on=true;return{to,get cur(){return cur}}}
 
 const N=[["braid","Тууз"],["press","Хэвлэл"],["spiral","Мушгиа"],["logo","7:10"],["burst","Дүрсүүд"],["tv","Зурагт"],["ocean","Далай"],["map","Газрын зураг"],["vote","Санал"],["wall","Хана"],["ger","Гэр"],["digits","Цаг"],["arcs","Солонго"],["half","Хагас"],["weave","Сүлжмэл"],["dots","Цэг"],["waves","Долгион"],["alkhan","Алхан хээ"],["wall2","Хана 2"]],m=document.querySelector('main'),n=document.querySelector('nav div'),tall=matchMedia('(max-aspect-ratio:1/1)');let timer;
-const V=N.map(([k])=>{const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=k+'.mp4';m.append(v);return v});
+const V=N.map(([k])=>{const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=k+EXT;m.append(v);return v});
 const S=N.map(([k,t],i)=>{const s=document.createElement('button'),g=new Image();g.src=k+'.webp';g.alt='';s.setAttribute('aria-label',t);s.append(g);s.onclick=()=>P.to(i);n.append(s);return s});
 const P=player(V,i=>{S.forEach((s,j)=>s.setAttribute('aria-pressed',i===j));history.replaceState(null,'','#'+N[i][0])});
 P.to(Math.max(0,N.findIndex(q=>'#'+q[0]===location.hash)));
