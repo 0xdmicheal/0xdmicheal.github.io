@@ -2,18 +2,25 @@
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#ECEDF2 url(../braid.webp) center/cover}video{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover;visibility:hidden;opacity:0}</style></head><body><script>
 // old vMix (Chromium 86) has no H.264: it gets the WebM copy
 const EXT=document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')?'.mp4':'.webm';
-const FADE=.7;function player(V,on){let cur=0,z=1,t0=0,seen=-1,still=0,warmed=-1;const go=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},next=()=>(cur+1)%V.length;
- function warm(){const v=V[next()];if(warmed!==next()){warmed=next();v.preload='auto';v.load()}}
- function to(i){if(i===cur&&t0)return;const old=V[cur],v=V[i];cur=i;t0=1;if(v.currentTime>0)v.currentTime=0;v.preload='auto';v.style.transition=old===v?'none':'opacity '+FADE+'s';v.style.zIndex=++z;v.style.opacity=0;v.style.visibility='visible';go(v);
-  // ask again and again until a picture is really there: a seek or a slow network can swallow the 'loaded' event
-  const show=()=>{if(cur!==i)return;if(v.readyState<2||v.seeking)return setTimeout(show,40);v.getBoundingClientRect();v.style.opacity=1;setTimeout(()=>{V.forEach((q,j)=>{if(j!==cur){q.pause();q.style.visibility='hidden';q.style.opacity=0}})},FADE*1000+80)};setTimeout(show,40);seen=-1;still=0;on&&on(i)}
- let lastT=0;setInterval(()=>{if(!player.on)return;const v=V[cur],t=v.currentTime;
-  if(t>1.5)warm();                                     // the next design loads while this one plays
-  if(v.duration&&t>v.duration-FADE-.12&&V[next()].readyState>=3)return to(next());
-  if(t===lastT){if(++still>=50){still=0;if(v.error)v.load();go(v)}}else still=0;lastT=t},100);
- player.on=true;return{to,get cur(){return cur}}}
+const FADE=.7;
+// L: file names without the ending, AHEAD: how many designs to download in advance
+function player(V,L,AHEAD,on){let cur=-1,z=1,seen=0,still=0,busy=false;const mem={},n=V.length,go=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},next=()=>(cur+1)%n;
+ const src=i=>{const v=V[i],u=mem[i]||L[i]+EXT;if(v.getAttribute('src')!==u){v.preload='auto';v.src=u;v.load()}};
+ // whole files, one at a time: a design is only switched to when all of it is here, so a slow network can never freeze it
+ function fetchAhead(){if(busy)return;for(let d=1;d<=AHEAD&&d<=n;d++){const i=(cur+d)%n;if(mem[i])continue;busy=true;
+   fetch(L[i]+EXT).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{mem[i]=URL.createObjectURL(b);busy=false},()=>setTimeout(()=>{busy=false},3000));return}}
+ function to(i){if(i===cur)return;const v=V[i];cur=i;src(i);if(v.currentTime>0)v.currentTime=0;v.style.transition='opacity '+FADE+'s';v.style.zIndex=++z;v.style.opacity=0;v.style.visibility='visible';go(v);
+  // ask again and again until a picture is really there
+  const show=()=>{if(cur!==i)return;if(v.readyState<2||v.seeking)return setTimeout(show,40);v.getBoundingClientRect();v.style.opacity=1;setTimeout(()=>{if(cur!==i)return;V.forEach((q,j)=>{if(j!==i&&j!==next()&&q.getAttribute('src')){q.pause();q.style.visibility='hidden';q.style.opacity=0;q.removeAttribute('src');q.load()}else if(j!==i){q.pause();q.style.visibility='hidden';q.style.opacity=0}})},FADE*1000+80)};setTimeout(show,40);still=0;on&&on(i)}
+ setInterval(()=>{if(cur<0)return;const v=V[cur],t=v.currentTime,k=next();
+  const full=mem[cur]&&v.getAttribute('src')===mem[cur]||v.duration&&v.buffered.length&&v.buffered.end(v.buffered.length-1)>v.duration-.3;
+  if(full)fetchAhead();                                  // first let the current one finish loading
+  if(k!==cur&&mem[k]&&t>1.5)src(k);
+  if(k!==cur&&v.duration&&t>v.duration-FADE-.12&&mem[k]&&V[k].getAttribute('src')===mem[k]&&V[k].readyState>=3)return to(k);
+  if(t===seen){if(++still>=50){still=0;if(v.error)v.load();go(v)}}else still=0;seen=t},100);
+ return{to,get cur(){return cur}}}
 
 // ?only=braid,press,logo plays just those, in that order
 const all=["braid","press","spiral","logo","burst","tv","ocean","map","vote","wall","ger","digits","arcs","half","weave","dots","waves","alkhan","wall2"],pick=(new URLSearchParams(location.search).get('only')||'').split(',').filter(k=>all.includes(k)),L=pick.length?pick:all;
-const V=L.map(k=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.src='../'+k+EXT;document.body.append(v);return v});player(V).to(0);
+const V=L.map(k=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';document.body.append(v);return v});player(V,L.map(k=>'../'+k),L.length).to(0);
 </script></body></html>
